@@ -62,7 +62,7 @@ def generate_consultant_insight(current_month, df_strategy, df_funnel):
     """
 
 # --- UI 메인 ---
-st.title("🚀 KB손해보험 Intelligent Command Center")
+st.title("🚀 Dream Insre. Intelligent Command Center")
 st.markdown("**Performance Monitoring & Mission Allocation System**")
 
 # 사이드바
