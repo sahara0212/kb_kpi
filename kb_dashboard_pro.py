@@ -9,7 +9,7 @@ st.set_page_config(layout="wide", page_title="KB Digital Command Center Pro")
 
 @st.cache_data
 def load_data():
-    file_name = 'kb_data_v2.xlsx'
+    file_name = str(__import__('pathlib').Path(__file__).resolve().parent / 'kb_data_v2.xlsx')
     if not os.path.exists(file_name):
         return None
     xls = pd.ExcelFile(file_name)
@@ -28,7 +28,7 @@ def analyze_pacing(target, actual, current_month):
     # 경과 시간 비율 (예: 6월이면 50% 지남)
     time_progress = current_month / 12.0
     # 목표 달성률
-    achievement_rate = actual / target
+    achievement_rate = actual / target if target else 0
     
     # Pacing Index (시간 대비 달성도) - 1.0이 정속 주행
     if time_progress == 0: return 0, 0 # 0월 예외처리
@@ -38,6 +38,7 @@ def analyze_pacing(target, actual, current_month):
 
 # --- UI 메인 ---
 st.title("🚀 KB손해보험 Intelligent Command Center")
+st.caption("기존 엑셀 기반 시안 · KPI Board의 추가 작업본. 원자료 값과 시뮬레이션은 실제 운영 실적과 구분합니다.")
 st.markdown("**목표 대비 진척율 분석 및 자동 의사결정 지원 시스템**")
 
 # 사이드바: 시뮬레이션 컨트롤
